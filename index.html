@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Feliz nosso dia!</title>
+        <link rel="stylesheet" href="style.css">
+        <link
+            href="https://fonts.googleapis.com/css2?family=Parisienne&display=swap"
+            rel="stylesheet">
+        <link
+            href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap"
+            rel="stylesheet">
+        <script src="script.js"></script>
+    </head>
+
+    <body>
+        <div class="intro" id="intro">
+            <h1>Feliz nosso dia, meu amor !</h1>
+            <p>Hoje é um dia especial para nós, um dia para celebrar o amor que
+                compartilhamos. Quero que saiba o quanto
+                você é importante para mim e o quanto eu te amo. Que este dia
+                seja repleto de momentos felizes, risadas e
+                muito carinho.</p><br>
+            <p>Que possamos continuar construindo nossa história juntas,
+                enfrentando os desafios da vida adulta e celebrando
+                as nossas conquistas. Te amo mais do que ontem e menos que
+                amanhã. </p> <br>
+            <p class="felicitacao"> <strong>Feliz nosso dia!</strong> </p>
+
+            <button class="button" id="button" onclick="startAnimation()">Clique
+                aqui</button>
+        </div>
+
+        <canvas></canvas>
+
+        <div id="scene">
+            <img src="urso1.png" id="ursoLeft" class="urso">
+            <img src="urso2.png" id="ursoRight" class="urso">
+
+            <div id="hearts"></div>
+        </div>
+
+        <video id="bgVideo" muted>
+            <source src="video.mp4" type="video/mp4">
+        </video>
+    </body>
+
+</html>

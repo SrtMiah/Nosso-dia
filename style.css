@@ -1,0 +1,213 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(-45deg,
+            #ff7e5f, #feb47b, #ff6a88, #6a82fb);
+    background-size: 200% 200%;
+    animation: sky 30s ease infinite;
+    z-index: -2;
+}
+
+@keyframes sky {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+#intro {
+    position: absolute;
+    width: 100%;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 100%;
+    z-index: 10;
+}
+
+#intro h1 {
+    font-family: dancing script, cursive;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 1.5s forwards;
+}
+
+#intro p {
+    font-family: parasienne, cursive;
+    font-size: small;
+    max-width: 300px;
+    margin: 10px auto;
+    margin-bottom: -18px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 1s forwards;
+    animation-delay: 1s;
+    position: relative;
+    display: block;
+    text-align: center;
+}
+
+#intro p span.cursor {
+    display: inline-block;
+    width: 6px;
+    animation: piscar 0.8s infinite;
+    color: white;
+}
+
+#intro::after {
+    content: "|";
+    position: absolute;
+    right: -6px;
+    animation: piscar 0.8s infinite;
+    color: white;
+}
+
+@keyframes piscar {
+    0%, 50% { opacity: 1;}
+    50%, 100% { opacity: 0;}
+}
+.fadeIn {
+    animation: aparecer 1.5s ease forwards;
+}
+
+@keyframes aparecer {
+    from { opacity: 0.6; transform: scale(0,98);}
+    to { opacity: 1; transform: scale(1);}
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#intro button {
+    margin: 40px;
+    padding: 12px 25px;
+
+    color: white;
+    font-size: 16px;
+
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    cursor: pointer;
+
+    position: relative;
+    border-radius: 10px;
+
+    outline: none;
+
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+#intro button:active {
+    transform: scale(0.97);
+}
+
+#intro button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+    background: linear-gradient(120deg, rgba(255, 255, 255, 0.4), transparent);
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+
+#button.button {
+    font-family: dancing script, cursive;
+    font-size: 25px;
+}
+
+canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+#scene {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    z-index: 5;
+}
+
+.urso {
+    position: absolute;
+    bottom: 0;
+    width: 180px;
+    opacity: 0;
+}
+
+/* posições iniciais */
+#ursoLeft {
+    left: -200px;
+}
+
+#ursoRight {
+    right: -200px;
+}
+
+/* animações */
+@keyframes entrarEsquerda {
+    to {
+        left: 40%;
+        opacity: 1;
+    }
+}
+
+@keyframes entrarDireita {
+    to {
+        right: 40%;
+        opacity: 1;
+    }
+}
+
+/* abraço (leve aproximação) */
+@keyframes abraco {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+#bgVideo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    z-index: -1;
+
+    opacity: 0;
+    transition: opacity 1.5s ease;
+}
